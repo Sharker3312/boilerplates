@@ -212,3 +212,15 @@ endpoints:
   - '[STATUS] == 200'
   alerts:
   - type: email
+- name: Contabilidad - Staging
+  group: API
+  url: http://77.216.236.130/ping/ready/
+  interval: 1m
+  conditions:
+  - '[STATUS] == 200'
+  - '[BODY].status == ready'
+  - '[BODY].database == true'
+  - '[BODY].redis == true'
+  - '[RESPONSE_TIME] < 3000'
+  alerts:
+  - type: email
