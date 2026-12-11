@@ -214,7 +214,7 @@ endpoints:
   - type: email
 - name: Contabilidad - Staging
   group: API
-  url: http://77.216.236.130/ping/ready/
+  url: http://77.216.236.130/health/ready/
   interval: 1m
   conditions:
   - '[STATUS] == 200'
