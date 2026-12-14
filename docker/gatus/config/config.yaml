@@ -214,7 +214,7 @@ endpoints:
   - type: email
 - name: Contabilidad - Staging
   group: API
-  url: http://77.216.236.130/health/ready/
+  url: https://contabilidad-dev-api.deepzide.com/health/ready/
   interval: 1m
   conditions:
   - '[STATUS] == 200'
@@ -222,5 +222,6 @@ endpoints:
   - '[BODY].database == true'
   - '[BODY].redis == true'
   - '[RESPONSE_TIME] < 3000'
+  - '[CERTIFICATE_EXPIRATION] > 168h'
   alerts:
   - type: email
